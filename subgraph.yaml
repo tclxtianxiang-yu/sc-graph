@@ -1,0 +1,33 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: LuckyMoney
+    # network: mainnet
+    network: sepolia
+    source:
+      address: "0xe482752Bb054A78858953892B8EDcF1039060fE1"
+      abi: LuckyMoney
+      startBlock: 9683911
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - LuckyMoneyCreated
+        - LuckyMoneyDistributed
+        - OwnerInitialized
+      abis:
+        - name: LuckyMoney
+          file: ./abis/LuckyMoney.json
+      eventHandlers:
+        - event: LuckyMoneyCreated(uint256,uint256)
+          handler: handleLuckyMoneyCreated
+        - event: LuckyMoneyDistributed(indexed address,uint256)
+          handler: handleLuckyMoneyDistributed
+        - event: OwnerInitialized(indexed address)
+          handler: handleOwnerInitialized
+      file: ./src/lucky-money.ts
